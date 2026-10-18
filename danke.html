@@ -78,6 +78,21 @@
       document.getElementById('greeting').textContent = 'Danke, ' + firstName + '!';
     }
 
+    // Erweiterte Conversions: Kundendaten aus den CopeCart-URL-Parametern an Google melden.
+    // Läuft in try/catch – das Conversion-Event darunter feuert IMMER, egal was hier passiert.
+    try{
+      const ecEmail = (params.get('customer_email') || '').trim();
+      if(ecEmail){
+        const ecData = {email: ecEmail};
+        const ecFirst = (params.get('first_name') || '').trim();
+        const ecLast = (params.get('last_name') || '').trim();
+        if(ecFirst || ecLast){
+          ecData.address = {first_name: ecFirst, last_name: ecLast};
+        }
+        gtag('set', 'user_data', ecData);
+      }
+    }catch(e){}
+
     gtag('event', 'conversion', {
       'send_to': 'AW-16549603293/4CJPCO3U0bMcEN3Pu9M9',
       'value': value,
