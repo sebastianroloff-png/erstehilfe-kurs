@@ -124,6 +124,19 @@ box-shadow:0 0 0 0 rgba(226,0,26,.55);
 animation:pulseGlow 2.6s ease-in-out infinite;
 }
 .buy-btn:hover{transform:translateY(-1px);filter:brightness(1.05);}
+/* ---- Abzeichen am Kauf-Button ---- */
+.btn-wrap{position:relative;display:inline-block;margin-top:12px;}
+.btn-wrap .buy-btn{padding-right:66px;padding-left:34px;}
+.btn-badge{
+position:absolute;top:-26px;right:-24px;width:74px;height:74px;border-radius:50%;
+background:#fff;color:var(--ink);border:2px solid var(--ink);
+box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink),0 6px 14px -6px rgba(0,0,0,.35);
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+font-size:8.5px;font-weight:800;line-height:1.2;text-transform:uppercase;letter-spacing:0;
+transform:rotate(12deg);pointer-events:none;
+}
+.btn-badge .plus{color:var(--red);font-size:13px;line-height:1;margin-bottom:2px;}
+@media (max-width:420px){.btn-badge{right:-18px;top:-26px;width:68px;height:68px;font-size:7.8px;}}
 @keyframes pulseGlow{
 0%{box-shadow:0 0 0 0 rgba(226,0,26,.45);}
 50%{box-shadow:0 0 0 14px rgba(226,0,26,0);}
@@ -399,7 +412,7 @@ max-width:440px;margin-left:auto;margin-right:auto;
 <span class="amount">29,99 €</span>
 <span class="note">Einmalzahlung · kein Abo · Zertifikat inklusive</span>
 </div>
-<a href="https://copecart.com/products/db0fb9b3/checkout" class="buy-btn" id="buyBtnTop">Jetzt Kurs starten</a>
+<span class="btn-wrap"><a href="https://copecart.com/products/db0fb9b3/checkout" class="buy-btn" id="buyBtnTop">Jetzt Kurs starten</a><span class="btn-badge" aria-hidden="true"><span class="plus">❤</span>Vom<br>Ausbilder<br>erstellt</span></span>
 <label class="consent-line">
 <input type="checkbox" class="consentCheck">
 <span><strong>Ja, ich will sofort starten</strong> — Kurs jetzt freischalten und Zertifikat direkt im Anschluss erhalten.<span class="consent-fine">Mit der Freischaltung verzichte ich ausdrücklich auf mein Widerrufsrecht gemäß §356 Abs. 5 BGB.</span></span>
@@ -665,7 +678,8 @@ btn.addEventListener('click', (e)=>{
 // (CopeCart-Danke-Seite nach erfolgreicher Zahlung).
 if(!isConsented()){
 e.preventDefault();
-const block = btn.parentElement;
+const wrap = btn.closest('.btn-wrap');
+const block = wrap ? wrap.parentElement : btn.parentElement;
 const line = block.querySelector('.consent-line');
 const hint = block.querySelector('.consent-hint');
 if(line){
