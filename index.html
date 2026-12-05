@@ -215,8 +215,11 @@ display:flex;align-items:center;justify-content:center;font-size:12px;font-weigh
 /* ---- Trust block ---- */
 .trust{
 background:var(--ink);color:#fff;border-radius:20px;
-padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;
 }
+.trust>div{display:flex;flex-direction:column;}
+.trust>div:last-child ul{flex:1;justify-content:space-between;margin-top:22px;}
+.trust>div:last-child li{font-size:15.5px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);}
 .trust h2{color:#fff;font-size:1.9rem;}
 .trust ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
 .trust li{font-size:14.5px;color:#d8d9db;line-height:1.45;}
@@ -446,7 +449,7 @@ max-width:440px;margin-left:auto;margin-right:auto;
 <div>
 <p class="lead"><span class="num">20.000+</span> ausgebildete Teilnehmer über die gesamte Trainer-Laufbahn.</p>
 <ul>
-<li>★★★★★ <b>5,0 Sterne bei Google</b> (32 Bewertungen unserer Präsenzkurse)</li>
+<li>★★★★★ <b>5,0 Sterne – Bestnote bei Google</b> für unsere Präsenzkurse</li>
 <li>Sanitäter-Ausbildung bei den <b>Johannitern</b></li>
 <li>Erste-Hilfe-Ausbilder-Ausbildung an der <b>Sanitätsschule Nord</b></li>
 <li>Mehrjährige Tätigkeit als Erste-Hilfe-Ausbilder beim <b>DRK</b></li>
@@ -466,7 +469,7 @@ max-width:440px;margin-left:auto;margin-right:auto;
 <div class="reviews-score">
 <span class="big">5,0</span>
 <span class="stars">★★★★★</span>
-<span class="count">32 Google-Bewertungen<br>unserer Sanitätsschule</span>
+<span class="count">Bestnote<br>bei Google</span>
 </div>
 <div class="review-stage">
 <div class="review active"><span class="stars">★★★★★</span><q>Super Kurs. Es war eine mega cool Stimmung vor Ort und man hat echt alles mitnehmen können an Wissen und es wurde sehr jugendfreundlich mit Witzen alles rübergebracht.</q><span class="who">Luca D. · Google</span></div>
